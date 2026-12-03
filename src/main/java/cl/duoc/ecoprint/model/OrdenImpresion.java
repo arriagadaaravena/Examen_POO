@@ -2,28 +2,30 @@ package cl.duoc.ecoprint.model;
 
 public abstract class OrdenImpresion implements Resumible{
 
-    private int id;
     private String codigoOrden;
     private String descripcion;
     private int copias;
     private String estado;
     private Cliente cliente;
 
-    protected OrdenImpresion(String codigoOrden, String descripcion, int copias, String estado, String Cliente) {
+    protected OrdenImpresion(String codigoOrden, String descripcion, int copias, String estado, Cliente cliente) {
         setCodigoOrden(codigoOrden);
         setDescripcion(descripcion);
         setCopias(copias);
         setEstado(estado);
-        setCliente(Cliente);
+        setCliente(cliente);
     }
 
     public String getCodigoOrden() {
         return codigoOrden;
     }
 
-    public void setCodigoOrden(String codigoOrden) {
+    private void setCodigoOrden(String codigoOrden) {
         if (codigoOrden == null || codigoOrden.isBlank()) {
             throw new IllegalArgumentException("El código no puede estar vacío");
+        }
+        if (!codigoOrden.trim().matches("IMP-[0-9]{4}")){
+            throw new IllegalArgumentException("El código debe tener el formato IMP-0001");
         }
         this.codigoOrden = codigoOrden.trim();
     }
@@ -33,7 +35,10 @@ public abstract class OrdenImpresion implements Resumible{
     }
 
     public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+        if (descripcion == null || descripcion.isBlank()){
+            throw new IllegalArgumentException("La descripción no puede estar vacía");
+        }
+        this.descripcion = descripcion.trim();
     }
 
     public int getCopias() {
@@ -51,17 +56,36 @@ public abstract class OrdenImpresion implements Resumible{
         return estado;
     }
 
-    public void setEstado(String estado) {
+    private void setEstado(String estado) {
+        if (!"Pendiente".equals(estado)
+        && !"En proceso".equals(estado)
+        && !"Finalizada".equals(estado)){
+            throw new IllegalArgumentException("Estado no válido");
+        }
         this.estado = estado;
     }
 
-    public String getCliente() {
+    public void avanzarEstado(){
+        if("Pendiente".equals(estado)){
+            setEstado("En proceso");
+        }else if ("En proceso".equals(estado)){
+            setEstado("Finalizada");
+        }else{
+            throw new IllegalArgumentException("La orden ya está finalizada");
+        }
+    }
+    public Cliente getCliente() {
         return cliente;
     }
 
-    public void setCliente(String cliente) {
+    public void setCliente(Cliente cliente) {
+        if (cliente == null){
+            throw new IllegalArgumentException("Debe seleccionar un cliente");
+        }
         this.cliente = cliente;
     }
+
+    public abstract double calcularValor();
 }
 
 
