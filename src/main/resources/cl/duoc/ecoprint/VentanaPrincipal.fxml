@@ -4,52 +4,61 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.HelloController">
+<BorderPane prefHeight="600.0" prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.HelloController">
     <bottom>
-        <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" styleClass="statusbar" text="Listo" BorderPane.alignment="CENTER" />
+        <Label fx:id="lblMensaje" maxWidth="1.7976931348623157E308" styleClass="statusbar" text="Listo"
+               BorderPane.alignment="CENTER"/>
     </bottom>
     <left>
         <VBox prefHeight="200.0" prefWidth="280.0" spacing="9.0" BorderPane.alignment="CENTER">
             <children>
-                <Label styleClass="panel-title" text="Pedidos/Órdenes" />
-                <Label text="Buscar" />
-                <TextField fx:id="txtBuscar" promptText="Código o nombre del cliente" />
-                <Label styleClass="hint" text="Seleccione una orden para modificarla" wrapText="true" />
+                <Label styleClass="panel-title" text="Pedidos/Órdenes"/>
+                <Label text="Buscar"/>
+                <TextField fx:id="txtBuscar" promptText="Código o nombre del cliente"/>
+                <Label styleClass="hint" text="Seleccione una orden para modificarla" wrapText="true"/>
                 <HBox prefWidth="200.0" spacing="6.0">
                     <children>
-                        <Button fx:id="btnNuevaOrden" mnemonicParsing="false" onAction="#onNuevaOrden" styleClass="btn-primary" text="Nueva orden" />
-                        <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditarOrden" text="Editar" />
-                    </children></HBox>
+                        <Button fx:id="btnNuevaOrden" mnemonicParsing="false" onAction="#onNuevaOrden"
+                                styleClass="btn-primary" text="Nueva orden"/>
+                        <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#onEditarOrden" text="Editar"/>
+                    </children>
+                </HBox>
                 <HBox prefWidth="200.0" spacing="6.0">
                     <children>
-                        <Button fx:id="btnAvanzar" mnemonicParsing="false" onAction="#onAvanzarEstado" text="Avanzar estado" />
-                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminarOrden" styleClass="btn-danger" text="Eliminar" />
-                    </children></HBox>
+                        <Button fx:id="btnAvanzar" mnemonicParsing="false" onAction="#onAvanzarEstado"
+                                text="Avanzar estado"/>
+                        <Button fx:id="btnEliminar" mnemonicParsing="false" onAction="#onEliminarOrden"
+                                styleClass="btn-danger" text="Eliminar"/>
+                    </children>
+                </HBox>
             </children>
             <padding>
-                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
             </padding>
         </VBox>
     </left>
     <center>
         <VBox prefHeight="200.0" prefWidth="100.0" spacing="12.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="btnRecargar" mnemonicParsing="false" onAction="#onRecargar" text="Recargar" />
+                <Button fx:id="btnRecargar" mnemonicParsing="false" onAction="#onRecargar" text="Recargar"/>
                 <TableView fx:id="tblOrdenes" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código" />
-                        <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
-                        <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente" />
-                        <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado" />
-                        <TableColumn fx:id="colValor" prefWidth="75.0" text="Valor final" />
+                        <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código"/>
+                        <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo"/>
+                        <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente"/>
+                        <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado"/>
+                        <TableColumn fx:id="colValor" prefWidth="75.0" text="Valor final"/>
                     </columns>
                 </TableView>
             </children>
             <padding>
-                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
-            </padding></VBox>
+                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+            </padding>
+        </VBox>
     </center>
     <top>
-        <Label maxWidth="1.7976931348623157E308" styleClass="header" text="EcoPrint  - Órdenes de impresión" BorderPane.alignment="CENTER" />
+        <Label maxWidth="1.7976931348623157E308" styleClass="header" text="EcoPrint  - Órdenes de impresión"
+               BorderPane.alignment="CENTER"/>
     </top>
 </BorderPane>
