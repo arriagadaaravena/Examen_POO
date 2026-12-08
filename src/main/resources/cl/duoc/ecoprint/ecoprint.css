@@ -1,0 +1,50 @@
+/* Tema EcoPrint (I1) aplicado a todas las vistas (RF7).
+   Mismo esqueleto visual del ejemplo "Cursos de Capacitación", en verde. */
+.root, .content {
+    -fx-background-color: #F6F8F2;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+.label { -fx-text-fill: #243126; }
+
+/* Barra superior */
+.header {
+    -fx-background-color: #2F6B3A;
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-padding: 22 28 22 28;
+}
+.header { -fx-text-fill: white; }
+
+.panel-title { -fx-font-size: 18px; -fx-text-fill: #243126; }
+.subpanel-title { -fx-font-weight: bold; -fx-text-fill: #2F6B3A; }
+.hint { -fx-text-fill: #6B7A68; }
+
+/* Barra inferior */
+.statusbar {
+    -fx-background-color: #E3EDDD;
+    -fx-padding: 14 20 14 20;
+}
+
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #C5D3BD;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+.text-field:focused, .combo-box:focused { -fx-border-color: #4E9A5B; }
+
+.button { -fx-background-color: #E4E9DF; -fx-text-fill: #243126; -fx-cursor: hand; }
+.button:hover { -fx-background-color: #D3DDCB; }
+.btn-primary { -fx-background-color: #4E9A5B; -fx-text-fill: white; -fx-font-weight: bold; }
+.btn-primary:hover { -fx-background-color: #3F8449; }
+.btn-danger { -fx-background-color: #C96A4A; -fx-text-fill: white; }
+.btn-danger:hover { -fx-background-color: #B15637; }
+
+.table-view { -fx-background-color: white; -fx-border-color: #C5D3BD; }
+.table-view .column-header-background { -fx-background-color: #E3EDDD; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #E3EDDD; }
+.table-view .column-header .label { -fx-text-fill: #243126; -fx-font-weight: bold; }
+.table-row-cell:selected { -fx-background-color: #CFE5C8; }
+.table-row-cell:selected .text { -fx-fill: #243126; }
+.vbox:disabled { -fx-opacity: 0.45; }
