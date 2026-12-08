@@ -170,4 +170,14 @@ public class HelloController {
 
     }
 
+    @FXML
+    private void onNuevaOrden() {
+        lblMensaje.setText("Registro pendiente de integración");
+    }
+
+    @FXML
+    private void onEditarOrden() {
+        lblMensaje.setText("Edición pendiente de integración");
+    }
+
 }
