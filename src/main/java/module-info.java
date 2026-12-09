@@ -5,5 +5,6 @@ module cl.duoc.ecoprint {
     requires mysql.connector.j;
 
     opens cl.duoc.ecoprint to javafx.fxml;
+    opens cl.duoc.ecoprint.controller to javafx.fxml;
     exports cl.duoc.ecoprint;
 }

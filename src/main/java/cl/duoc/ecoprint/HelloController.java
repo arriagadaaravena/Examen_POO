@@ -6,13 +6,20 @@ import cl.duoc.ecoprint.dao.ClienteMySQLDAO;
 import cl.duoc.ecoprint.dao.OrdenImpresionMySQLDAO;
 import cl.duoc.ecoprint.dao.PersistenciaException;
 import cl.duoc.ecoprint.model.Documento;
+import cl.duoc.ecoprint.controller.VentanaSecundariaController;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.SimpleObjectProperty;
+
+import java.io.IOException;
 
 public class HelloController {
 
@@ -172,12 +179,57 @@ public class HelloController {
 
     @FXML
     private void onNuevaOrden() {
-        lblMensaje.setText("Registro pendiente de integración");
+        abrirVentanaSecundaria(null);
     }
 
     @FXML
     private void onEditarOrden() {
-        lblMensaje.setText("Edición pendiente de integración");
+
+        OrdenImpresion orden = tblOrdenes.getSelectionModel().getSelectedItem();
+
+        if (orden == null) {
+            lblMensaje.setText("Debe seleccionar una orden");
+            return;
+        }
+
+        if ("Finalizada".equals(orden.getEstado())) {
+            lblMensaje.setText("No se puede editar una orden finalizada");
+            return;
+        }
+
+        abrirVentanaSecundaria(orden);
     }
 
+    private void abrirVentanaSecundaria(OrdenImpresion orden) {
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    HelloApplication.class.getResource("VentanaSecundaria.fxml"));
+
+            Scene scene = new Scene(loader.load());
+
+            VentanaSecundariaController controller = loader.getController();
+
+            controller.setRepository(repository);
+            controller.setOrden(orden);
+
+            Stage stage = new Stage();
+
+            if (orden == null) {
+                stage.setTitle("Nueva orden");
+            } else {
+                stage.setTitle("Editar orden");
+            }
+
+            stage.setScene(scene);
+            stage.initOwner(tblOrdenes.getScene().getWindow());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.showAndWait();
+
+            buscarOrdenes();
+
+        } catch (IOException e) {
+            lblMensaje.setText("No se pudo abrir la ventana secundaria");
+        }
+    }
 }

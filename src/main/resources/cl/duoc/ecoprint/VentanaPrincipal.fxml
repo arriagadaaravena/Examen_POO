@@ -44,11 +44,11 @@
                 <Button fx:id="btnRecargar" mnemonicParsing="false" onAction="#onRecargar" text="Recargar"/>
                 <TableView fx:id="tblOrdenes" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
                     <columns>
-                        <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Código"/>
-                        <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo"/>
-                        <TableColumn fx:id="colCliente" prefWidth="75.0" text="Cliente"/>
-                        <TableColumn fx:id="colEstado" prefWidth="75.0" text="Estado"/>
-                        <TableColumn fx:id="colValor" prefWidth="75.0" text="Valor final"/>
+                        <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código"/>
+                        <TableColumn fx:id="colTipo" prefWidth="95.0" text="Tipo"/>
+                        <TableColumn fx:id="colCliente" prefWidth="155.0" text="Cliente"/>
+                        <TableColumn fx:id="colEstado" prefWidth="100.0" text="Estado"/>
+                        <TableColumn fx:id="colValor" prefWidth="110.0" text="Valor final ($)"/>
                     </columns>
                 </TableView>
             </children>

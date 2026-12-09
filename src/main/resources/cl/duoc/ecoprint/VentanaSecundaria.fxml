@@ -4,68 +4,77 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.controller.VentanaSecundariaController">
-   <top>
-      <Label fx:id="lblTitulo" maxWidth="1.7976931348623157E308" styleClass="header" text="Nueva orden" BorderPane.alignment="CENTER" />
-   </top>
-   <center>
-      <VBox spacing="10.0" BorderPane.alignment="CENTER">
-         <padding>
-            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-         </padding>
-         <children>
-            <Label text="Tipo de orden" />
-            <ComboBox fx:id="cmbTipo" prefWidth="150.0" />
-            <Label text="Código" />
-            <TextField fx:id="txtCodigo" />
-            <Label text="Descripción" />
-            <TextField fx:id="txtDescripcion" />
-            <Label text="Copias (1 a 100)" />
-            <TextField fx:id="txtCopias" />
-            <Label text="Cliente" />
-            <ComboBox fx:id="cmbCliente" prefWidth="150.0" />
-            <CheckBox fx:id="chkClienteNuevo" mnemonicParsing="false" text="Registrar cliente nuevo" />
-            <TextField fx:id="txtClienteCodigo" promptText="CLI-0001" />
-            <TextField fx:id="txtClienteNombre" promptText="Juan Castillo" />
-            <TextField fx:id="txtClienteCorreo" promptText="jcastillo@gmail.com" />
-            <VBox fx:id="boxDocumento" spacing="10.0">
-               <children>
-                  <HBox alignment="CENTER_LEFT" spacing="15.0">
-                     <children>
-                        <Label prefWidth="120.0" text="Número de páginas" />
-                        <TextField fx:id="txtPaginas" prefWidth="150.0" promptText="(1 a 500)" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="15.0">
-                     <children>
-                        <Label prefWidth="120.0" text="Modalidad" />
-                        <ComboBox fx:id="cmbModalidad" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-               </children></VBox>
-            <VBox fx:id="boxAfiche" spacing="10.0">
-               <children>
-                  <HBox alignment="CENTER_LEFT" spacing="15.0">
-                     <children>
-                        <Label prefWidth="120.0" text="Tamaño" />
-                        <ComboBox fx:id="cmbTamano" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER_LEFT" spacing="15.0">
-                     <children>
-                        <Label prefWidth="120.0" text="Acabado" />
-                        <ComboBox fx:id="cmbAcabado" prefWidth="150.0" />
-                     </children>
-                  </HBox>
-               </children></VBox>
-         </children></VBox>
-   </center>
-   <bottom>
-      <HBox spacing="8.0" styleClass="statusbar" BorderPane.alignment="CENTER_RIGHT">
-         <children>
-            <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" styleClass="btn-primary" text="Guardar" />
-            <Button fx:id="btnCancelar" layoutX="48.0" layoutY="10.0" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
-            <Label fx:id="lblMensaje" />
-         </children></HBox>
-   </bottom>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0"
+            prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.controller.VentanaSecundariaController">
+    <top>
+        <Label fx:id="lblTitulo" maxWidth="1.7976931348623157E308" styleClass="header" text="Nueva orden"
+               BorderPane.alignment="CENTER"/>
+    </top>
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
+            <children>
+                <Label text="Tipo de orden"/>
+                <ComboBox fx:id="cmbTipo" prefWidth="150.0"/>
+                <Label text="Código"/>
+                <TextField fx:id="txtCodigo"/>
+                <Label text="Descripción"/>
+                <TextField fx:id="txtDescripcion"/>
+                <Label text="Copias (1 a 100)"/>
+                <TextField fx:id="txtCopias"/>
+                <Label text="Cliente"/>
+                <ComboBox fx:id="cmbCliente" prefWidth="300.0"/>
+                <CheckBox fx:id="chkClienteNuevo" mnemonicParsing="false" text="Registrar cliente nuevo"/>
+                <TextField fx:id="txtClienteCodigo" promptText="CLI-0001"/>
+                <TextField fx:id="txtClienteNombre" promptText="Juan Castillo"/>
+                <TextField fx:id="txtClienteCorreo" promptText="jcastillo@gmail.com"/>
+                <VBox fx:id="boxDocumento" spacing="10.0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label prefWidth="120.0" text="Número de páginas"/>
+                                <TextField fx:id="txtPaginas" prefWidth="150.0" promptText="(1 a 500)"/>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label prefWidth="120.0" text="Modalidad"/>
+                                <ComboBox fx:id="cmbModalidad" prefWidth="150.0"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <VBox fx:id="boxAfiche" spacing="10.0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label prefWidth="120.0" text="Tamaño"/>
+                                <ComboBox fx:id="cmbTamano" prefWidth="150.0"/>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="15.0">
+                            <children>
+                                <Label prefWidth="120.0" text="Acabado"/>
+                                <ComboBox fx:id="cmbAcabado" prefWidth="150.0"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+    <bottom>
+        <HBox spacing="8.0" styleClass="statusbar" BorderPane.alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" styleClass="btn-primary"
+                        text="Guardar"/>
+                <Button fx:id="btnCancelar" layoutX="48.0" layoutY="10.0" mnemonicParsing="false" onAction="#onCancelar"
+                        text="Cancelar"/>
+                <Label fx:id="lblMensaje"/>
+            </children>
+        </HBox>
+    </bottom>
 </BorderPane>
