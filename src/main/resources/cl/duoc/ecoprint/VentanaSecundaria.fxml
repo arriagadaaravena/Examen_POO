@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="750.0" prefWidth="900.0" stylesheets="@ecoprint.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.ecoprint.controller.VentanaSecundariaController">
    <top>
       <Label fx:id="lblTitulo" maxWidth="1.7976931348623157E308" styleClass="header" text="Nueva orden" BorderPane.alignment="CENTER" />
    </top>
@@ -28,7 +28,7 @@
             <TextField fx:id="txtClienteCodigo" promptText="CLI-0001" />
             <TextField fx:id="txtClienteNombre" promptText="Juan Castillo" />
             <TextField fx:id="txtClienteCorreo" promptText="jcastillo@gmail.com" />
-            <VBox spacing="10.0">
+            <VBox fx:id="boxDocumento" spacing="10.0">
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="15.0">
                      <children>
@@ -43,7 +43,7 @@
                      </children>
                   </HBox>
                </children></VBox>
-            <VBox spacing="10.0">
+            <VBox fx:id="boxAfiche" spacing="10.0">
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="15.0">
                      <children>
@@ -63,9 +63,9 @@
    <bottom>
       <HBox spacing="8.0" styleClass="statusbar" BorderPane.alignment="CENTER_RIGHT">
          <children>
-            <Label fx:id="lblMensaje" />
             <Button fx:id="btnGuardar" mnemonicParsing="false" onAction="#onGuardar" styleClass="btn-primary" text="Guardar" />
             <Button fx:id="btnCancelar" layoutX="48.0" layoutY="10.0" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
+            <Label fx:id="lblMensaje" />
          </children></HBox>
    </bottom>
 </BorderPane>
